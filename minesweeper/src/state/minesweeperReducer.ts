@@ -3,7 +3,12 @@ import {createEmptyBoard} from '../game/createBoard';
 import {getNeighbors} from '../game/neighbors';
 import {placeMines} from '../game/placeMines';
 import {computeAdjacents} from '../game/computeAdjacents';
-import {computeStatus, revealAllMines, revealCell} from '../game/reveal';
+import {
+  computeStatus,
+  flagAllMines,
+  revealAllMines,
+  clickCell,
+} from '../game/reveal';
 
 export type GameState = {
   difficulty: Difficulty;
@@ -15,7 +20,7 @@ export type GameState = {
 
 export type Action =
   | {type: 'NEW_GAME'; difficulty: Difficulty}
-  | {type: 'REVEAL'; r: number; c: number}
+  | {type: 'CLICK'; r: number; c: number}
   | {type: 'TOGGLE_FLAG'; r: number; c: number};
 
 export function makeInitialState(difficulty: Difficulty): GameState {
@@ -54,7 +59,7 @@ export function minesweeperReducer(
       return {...state, board: toggleFlag(state.board, action.r, action.c)};
     }
 
-    case 'REVEAL': {
+    case 'CLICK': {
       if (state.status === 'won' || state.status === 'lost') return state;
 
       const clicked = state.board[action.r][action.c];
@@ -77,7 +82,7 @@ export function minesweeperReducer(
         startedAt = now;
       }
 
-      let nextBoard = revealCell(armedBoard, action.r, action.c);
+      let nextBoard = clickCell(armedBoard, action.r, action.c);
 
       const status = computeStatus(nextBoard, difficulty.mines);
       let endedAt = state.endedAt;
@@ -86,6 +91,7 @@ export function minesweeperReducer(
         nextBoard = revealAllMines(nextBoard);
         endedAt = now;
       } else if (status === 'won') {
+        nextBoard = flagAllMines(nextBoard);
         endedAt = now;
       }
 
