@@ -15,9 +15,11 @@ export default function Cell({cell, onReveal, onToggleFlag}: Props) {
 
   let content: React.ReactNode = null;
   let background = '#bbb';
+  let color = '#111'
 
   if (cell.state === 'revealed') {
     background = '#e0e0e0';
+    color = '#888'
 
     if (cell.hasMine) {
       content = '💣';
@@ -43,6 +45,7 @@ export default function Cell({cell, onReveal, onToggleFlag}: Props) {
         cursor: 'pointer',
         userSelect: 'none',
         background,
+        color,
         border: '1px solid #888',
       }}
     >

@@ -3,9 +3,9 @@ import type {Difficulty} from '../game/types';
 import Board from './Board';
 
 const beginner: Difficulty = {
-  rows: 24,
-  cols: 24,
-  mines: 80,
+  rows: 9,
+  cols: 9,
+  mines: 9,
 };
 
 export default function Game() {
