@@ -1,6 +1,7 @@
 import {useMinesweeper} from '../state/useMinesweeper';
 import type {Difficulty} from '../game/types';
-import Board from './Board';
+import Board from './board';
+import styles from './game.module.css';
 
 const beginner: Difficulty = {
   rows: 9,
@@ -28,17 +29,8 @@ export default function Game() {
     .filter(cell => cell.state === 'flagged').length;
 
   return (
-    <div
-      style={{
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        gap: 16,
-      }}
-    >
-      <h1>Minesweeper</h1>
-
-      <div style={{display: 'flex', gap: 24}}>
+    <div className={styles.board}>
+      <div className={styles.boardHeader}>
         <div>Mines: {state.difficulty.mines - flagsUsed}</div>
         <div>Status: {state.status}</div>
         <button onClick={handleReset}>Reset</button>

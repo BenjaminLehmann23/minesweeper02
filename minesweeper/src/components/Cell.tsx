@@ -1,10 +1,16 @@
 import React from 'react';
 import type {Cell as CellType} from '../game/types';
+import styles from './cell.module.css';
 
 type Props = {
   cell: CellType;
   onReveal: () => void;
   onToggleFlag: () => void;
+};
+
+type CellStyle = React.CSSProperties & {
+  '--cell-bg': string;
+  '--cell-fg': string;
 };
 
 export default function Cell({cell, onReveal, onToggleFlag}: Props) {
@@ -14,16 +20,17 @@ export default function Cell({cell, onReveal, onToggleFlag}: Props) {
   };
 
   let content: React.ReactNode = null;
-  let background = '#bbb';
-  let color = '#111'
+  const cellStyle: CellStyle = {
+    '--cell-bg': '--control-bg',
+    '--cell-fg': '--control-fg',
+  };
 
   if (cell.state === 'revealed') {
-    background = '#e0e0e0';
-    color = '#888'
+    cellStyle['--cell-bg'] = '--control-bg-active';
 
     if (cell.hasMine) {
       content = '💣';
-      background = '#f8d7da';
+      cellStyle['--cell-bg'] = '--control-bg-alert';
     } else if (cell.adjacentMines > 0) {
       content = cell.adjacentMines;
     }
@@ -33,6 +40,19 @@ export default function Cell({cell, onReveal, onToggleFlag}: Props) {
 
   return (
     <div
+      onClick={onReveal}
+      onContextMenu={handleRightClick}
+      className={styles.cell}
+      style={cellStyle}
+    >
+      {content}
+    </div>
+  );
+}
+
+/*
+
+<div
       onClick={onReveal}
       onContextMenu={handleRightClick}
       style={{
@@ -46,10 +66,8 @@ export default function Cell({cell, onReveal, onToggleFlag}: Props) {
         userSelect: 'none',
         background,
         color,
-        border: '1px solid #888',
       }}
     >
-      {content}
-    </div>
-  );
-}
+
+
+*/

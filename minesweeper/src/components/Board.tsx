@@ -1,5 +1,6 @@
 import type {Board as BoardType} from '../game/types';
-import Cell from './Cell';
+import Cell from './cell';
+import styles from './board.module.css';
 
 type Props = {
   board: BoardType;
@@ -7,21 +8,18 @@ type Props = {
   onToggleFlag: (r: number, c: number) => void;
 };
 
+type BoardStyle = React.CSSProperties & {
+  '--cols': number;
+  '--rows': number;
+};
+
 export default function Board({board, onReveal, onToggleFlag}: Props) {
   const rows = board.length;
   const cols = board[0].length;
+  const boardStyle: BoardStyle = {'--cols': cols, '--rows': rows};
 
   return (
-    <div
-      style={{
-        display: 'grid',
-        gridTemplateColumns: `repeat(${cols}, 32px)`,
-        gridTemplateRows: `repeat(${rows}, 32px)`,
-        gap: 2,
-        backgroundColor: '#777',
-        padding: 4,
-      }}
-    >
+    <div className={styles.board} style={boardStyle}>
       {board.map(row =>
         row.map(cell => (
           <Cell

@@ -1,0 +1,7 @@
+.board {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 48px);
+  grid-template-rows: repeat(var(--rows), 48px);
+  gap: 4px;
+  padding: 4px;
+}
